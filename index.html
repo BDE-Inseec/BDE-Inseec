@@ -37,7 +37,7 @@ h1{font-size:clamp(30px,4vw,42px);font-weight:800;letter-spacing:-.02em}h2{font-
 .side .sep{font-size:12px;color:var(--mut);padding:14px 12px 4px}
 .ic{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;flex:none;font-size:11px;font-weight:800}
 .promo{margin-top:22px;border-radius:20px;padding:18px;background:linear-gradient(180deg,#fff 0%,#efe3f6 60%,#dcc9ef 100%);font-weight:700;font-size:17px;line-height:1.25}
-.promo a{margin-top:16px;width:36px;height:36px;min-height:0;padding:0;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;text-decoration:none}
+.promo button{margin-top:16px;width:36px;height:36px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center}.promo a{margin-top:16px;width:36px;height:36px;min-height:0;padding:0;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;text-decoration:none}
 .main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
 .col{display:grid;gap:16px}
 .card{background:var(--card);border-radius:18px;padding:18px;box-shadow:0 1px 2px rgba(30,20,40,.04)}
@@ -85,7 +85,7 @@ input,select,textarea{font:inherit;font-size:16px;padding:9px 12px;border-radius
 textarea{min-height:70px;resize:vertical}
 button{font:600 14px "Plus Jakarta Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--ink);color:#fff;cursor:pointer}
 button.ghost{background:#fff;color:var(--ink);border:1px solid #e6e3ea}button.sm{min-height:34px;padding:0 10px;font-size:12px}
-:focus-visible{outline:3px solid #f2a07f;outline-offset:2px}
+:focus-visible{outline:3px solid #c9d2ff;outline-offset:2px}
 .ideas{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
 .ideas li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:start}
 .vote{min-height:48px;padding:2px;border-radius:12px;background:var(--soft);color:var(--ink);border:1px solid #e6e3ea;display:grid;font-size:11px}
@@ -139,7 +139,7 @@ input,select,textarea{background:rgba(255,255,255,.05);border-color:rgba(255,255
 .greet .hi{color:#c3c8d3}.usr .chip{--c:#c9d2ff!important}
 .ev .thumb{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 32%,#1b1d24),#14161b)!important;color:color-mix(in srgb,var(--c) 70%,#fff)!important}
 .ic{opacity:.92}.logo img{height:44px}
-.p-ok{background:rgba(127,214,184,.16);color:#9fe6cc}.p-run{background:rgba(143,176,255,.16);color:#b3c8ff}.p-late{background:rgba(255,143,166,.16);color:#ffb0c0}.p-todo{background:rgba(201,206,224,.12);color:#d6dae6}.p-pub{background:rgba(255,255,255,.08);color:#c9cee0}.msg{background:rgba(255,143,166,.12);color:#ffd0da}.ro{background:rgba(255,255,255,.06)}.authlogo{box-shadow:0 0 0 1px rgba(255,255,255,.15),0 20px 60px -20px rgba(160,175,220,.45)}.avatar{width:42px;height:42px;background:#dfe5ec url(avatar.jpg) center/cover!important;box-shadow:0 0 0 2px rgba(255,255,255,.25),0 6px 18px -6px rgba(160,175,220,.6)}.logo{font-size:17px;font-weight:700}.hi2{color:#9aa1b0;font-weight:500}.agenda-top .evs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.logo{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:600px){.tb-date,.usr .link,.usr>span,.agenda-top .ch .link{display:none}.topbar{gap:8px}.logo{font-size:15px}.hi2{display:none}}.agenda-top .ev .thumb{height:92px;font-size:30px}.p-ok{background:rgba(52,211,153,.16);color:#6ee7b7}.p-run{background:rgba(96,165,250,.16);color:#93c5fd}.p-late{background:rgba(251,113,133,.16);color:#fda4af}</style>
+.p-ok{background:rgba(127,214,184,.16);color:#9fe6cc}.p-run{background:rgba(143,176,255,.16);color:#b3c8ff}.p-late{background:rgba(255,143,166,.16);color:#ffb0c0}.p-todo{background:rgba(201,206,224,.12);color:#d6dae6}.p-pub{background:rgba(255,255,255,.08);color:#c9cee0}.msg{background:rgba(255,143,166,.12);color:#ffd0da}.ro{background:rgba(255,255,255,.06)}.authlogo{box-shadow:0 0 0 1px rgba(255,255,255,.15),0 20px 60px -20px rgba(160,175,220,.45)}.avatar{width:42px;height:42px;background:#dfe5ec url(avatar.jpg) center/cover!important;box-shadow:0 0 0 2px rgba(255,255,255,.25),0 6px 18px -6px rgba(160,175,220,.6)}.logo{font-size:17px;font-weight:700}.hi2{color:#9aa1b0;font-weight:500}.agenda-top .evs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.logo{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:600px){.tb-date,.usr .link,.usr>span,.agenda-top .ch .link{display:none}.topbar{gap:8px}.logo{font-size:15px}.hi2{display:none}}.agenda-top .ev .thumb{height:92px;font-size:30px}.p-ok{background:rgba(52,211,153,.16);color:#6ee7b7}.p-run{background:rgba(96,165,250,.16);color:#93c5fd}.p-late{background:rgba(251,113,133,.16);color:#fda4af}.promo button{background:#e9ecf2;color:#111}dialog#ideaDlg{border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:24px;width:min(480px,92vw);background:#16181f;color:var(--ink);box-shadow:0 30px 80px -20px #000}dialog#ideaDlg::backdrop{background:rgba(5,6,10,.7);backdrop-filter:blur(4px)}.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(255,255,255,.05);padding:4px;border-radius:14px}.seg label{display:grid;place-items:center;min-height:42px;border-radius:10px;cursor:pointer;font-weight:600;color:var(--mut)}.seg input{position:absolute;opacity:0;pointer-events:none}.seg label:has(input:checked){background:linear-gradient(180deg,#f4f6fa,#a9b0bd);color:#111}.seg label:has(input:focus-visible){outline:3px solid #c9d2ff}.dlg-act{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}.flab{font-size:13px;color:var(--mut);margin-top:6px}</style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -147,6 +147,7 @@ input,select,textarea{background:rgba(255,255,255,.05);border-color:rgba(255,255
  <div class="topbar"><div class="logo" id="hello"></div><div class="tb-date" id="tbd"></div><div id="usr" class="usr"></div><div class="avatar" id="av" role="img" aria-label="Logo BDE Platinum"></div></div>
  <div class="body"><nav class="side" id="nav" aria-label="Menu"></nav><main id="app"><p class="empty">Chargement de la plateforme…</p></main></div>
 </div>
+<dialog id="ideaDlg" aria-labelledby="dlgT"></dialog>
 <script>
 {
 const POLES=[
@@ -209,7 +210,7 @@ const right=()=>`<div class="col right"><div class="card"><div class="ch"><h2>Ac
 function home(){const up=upcoming(),wk=Date.now()-7*864e5,late=S.tasks.filter(t=>!t.done&&days(t.due)<0).length,done=S.tasks.filter(t=>t.done);
  return `<div class="main"><div class="col"><div class="card rdvhero"><div><h2>Besoin de parler au président ?</h2><p class="sub">Réserve un appel de 30 min : choisis ton créneau, il est prévenu tout de suite.</p></div><a class="rdvbtn" href="${RDV_URL}" target="_blank" rel="noopener">${svg('cal',16)} Prendre RDV avec le président</a></div><div class="card agenda-top"><div class="ch"><div><h2 style="font-size:20px">Prochains événements</h2><p class="sub">Ce qui arrive au BDE, avec l'avancement de chaque préparation.</p></div><span class="link">jauge = tâches cochées</span></div>${evCards(up.slice(0,4))}</div>
  <div class="kpis">${kpi('#60a5fa','cal','Événements à venir',up.filter(e=>days(e.date)<=30).length,'sur les 30 prochains jours')}${kpi('#34d399','check','Tâches terminées',done.length,`↑ ${done.filter(t=>(t.doneAt||0)>=wk).length} cette semaine`)}${kpi('#fb7185','warn','Tâches en retard',late,late?'à rattraper en priorité':'tout est à jour')}${kpi('#a78bfa','bulb','Idées et questions',S.ideas.length,`↑ ${S.ideas.filter(i=>(i.createdAt||0)>=wk).length} cette semaine`)}</div>
- <div class="two"><div class="card"><div class="ch"><h2>Prochains posts de la com</h2><a href="#communication">Calendrier →</a></div>${postsHtml(nextPosts().slice(0,5))}</div><div class="card" id="box"><div class="ch"><h2>Boîte à idées et questions</h2></div>${ideasHtml()}</div></div></div>${right()}</div>`}
+ <div class="card"><div class="ch"><h2>Prochains posts de la com</h2><a href="#communication">Calendrier →</a></div>${postsHtml(nextPosts().slice(0,5))}</div></div>${right()}</div>`}
 function pole(k){const p=P[k],evs=S.events.filter(e=>e.pole===k).sort((a,b)=>a.date.localeCompare(b.date)),up=evs.filter(e=>days(e.date)>=0);
  const ids=new Set(evs.map(e=>e.id));const tasks=S.tasks.filter(t=>t.pole===k||ids.has(t.eventId)).sort((a,b)=>(a.due||'').localeCompare(b.due||''));
  const evName=id=>S.events.find(e=>e.id===id)?.title||'Hors événement',late=tasks.filter(t=>!t.done&&days(t.due)<0).length;
@@ -269,9 +270,16 @@ function rdvPage(){
  <div class="two"><div class="card"><div class="ch"><h2>Comment ça marche</h2></div><ul class="act">${step(1,'Présente-toi','Nom et prénom, pôle, raison de l\'appel ; détail et contact facultatifs.')}${step(2,'Choisis un créneau','Les jours défilent par 5, les créneaux déjà pris sont grisés.')}${step(3,'Confirme','Un ticket récapitule le jour et l\'heure.')}${step(4,'Le président est prévenu','Il reçoit date, heure, nom, pôle, raison, détail et contact.')}</ul></div>
  <div class="card"><div class="ch"><h2>Disponibilités</h2><span class="link">au 6 déc.</span></div><table><tbody>${disp.map(([a,b])=>`<tr><td>${a}</td><td class="n">${b}</td></tr>`).join('')}</tbody></table></div></div>
  ${admin}</div>`}
+function openIdea(){const d=document.getElementById('ideaDlg');
+ d.innerHTML=`<h2 id="dlgT" style="font-size:20px">Une idée pour le BDE ?</h2><p class="sub">Propose une idée ou pose une question à un pôle.</p>
+ <form data-f="idea" data-dlg="1" style="margin-top:14px"><div class="seg" role="radiogroup" aria-label="Type"><label><input type="radio" name="kind" value="idee" checked>Idée</label><label><input type="radio" name="kind" value="question">Question</label></div>
+ <div class="flab">Pôle concerné</div><select name="pole" aria-label="Pôle concerné">${POLES.map(p=>`<option value="${p.k}"${p.k===myPole?' selected':''}>${p.n}</option>`).join('')}</select>
+ <div class="flab">Ta demande</div><textarea name="text" required maxlength="400" rows="5" placeholder="Décris ton idée ou ta question…"></textarea>
+ <div class="dlg-act"><button type="button" class="ghost" id="closeIdea">Annuler</button><button>Envoyer</button></div></form>`;
+ d.showModal();d.querySelector('textarea').focus()}
 function render(){const r=route();
  const it=(k,n,ico)=>`<a href="#${k}" class="${k===r?'on':''}">${ico}${n}</a>`;
- document.getElementById('nav').innerHTML=it('accueil','Accueil',svg('home',18))+'<div class="sep">Pôles</div>'+POLES.map(p=>it(p.k,p.n,`<span class="ic" style="background:color-mix(in srgb,${p.c} 18%,#fff);color:${p.c}">${p.n[0]}</span>`)).join('')+'<div class="sep">Bureau</div>'+it('rdv','RDV président',svg('cal',18))+(isAdmin?'<div class="sep">Administration</div>'+it('tresorerie','Trésorerie',svg('eur',18))+it('gestion','Gestion RH',svg('team',18))+it('recap','Récap du vendredi',svg('mail',18)):'')+'<div class="promo">Une idée pour le BDE&nbsp;?<a href="#idees" aria-label="Proposer une idée">→</a></div>';
+ document.getElementById('nav').innerHTML=it('accueil','Accueil',svg('home',18))+'<div class="sep">Pôles</div>'+POLES.map(p=>it(p.k,p.n,`<span class="ic" style="background:color-mix(in srgb,${p.c} 18%,#fff);color:${p.c}">${p.n[0]}</span>`)).join('')+'<div class="sep">Bureau</div>'+it('rdv','RDV président',svg('cal',18))+(isAdmin?'<div class="sep">Administration</div>'+it('tresorerie','Trésorerie',svg('eur',18))+it('gestion','Gestion RH',svg('team',18))+it('recap','Récap du vendredi',svg('mail',18)):'')+'<div class="promo">Une idée pour le BDE&nbsp;?<button type="button" id="openIdea" aria-label="Proposer une idée ou poser une question">→</button></div>';
  document.getElementById('tbd').innerHTML=svg('cal',14)+' '+today().toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
  document.getElementById('hello').innerHTML=me?`<span class="hi2">Bonjour,</span> <span class="chrome">${esc(meName)}</span>`:'<span class="chrome">BDE Platinum</span>';
  document.getElementById('usr').innerHTML=me?`<span>${isAdmin?'<span class="chip" style="--c:#1c1b22">Admin</span>':myPole?chip(myPole):''}</span><button class="ghost" id="logout">Se déconnecter</button>`:'';
@@ -315,13 +323,15 @@ document.addEventListener('submit',async ev=>{const f=ev.target.closest('form[da
  else if(t==='post'){tb='posts';row={subject:v.subject.trim(),date:v.date,time:v.time,network:v.network,status:v.status}}
  else if(t==='fin'){tb='fin_lignes';row={label:v.label.trim(),type:v.type,amount:+v.amount,date:v.date,pole:v.pole}}
  else if(t==='rh'){tb='rh_membres';row={name:v.name.trim(),pole:v.pole,role:v.role.trim()}}
- if(row){f.reset();await save(sb.from(tb).insert(row))}
+ if(row){f.reset();const dlg=f.dataset.dlg;await save(sb.from(tb).insert(row));if(dlg){document.getElementById('ideaDlg').close();alertMsg('Merci ! Ta '+(row.kind==='question'?'question':'idée')+' a bien été envoyée.')}}
  }finally{if(btn)btn.disabled=false}});
 document.addEventListener('change',ev=>{const d=ev.target.dataset||{};
  if(d.task){const done=ev.target.checked;save(sb.from('tasks').update({done,done_at:done?new Date().toISOString():null}).eq('id',d.task))}
  else if(d.pp){save(sb.from('profiles').update({pole:ev.target.value||null}).eq('id',d.pp))}});
 document.addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.mode){authMode=d.mode;authMsg='';render()}
+ if(b.id==='openIdea'){openIdea()}
+ else if(b.id==='closeIdea'){document.getElementById('ideaDlg').close()}
+ else if(d.mode){authMode=d.mode;authMsg='';render()}
  else if(b.id==='logout'){await sb.auth.signOut();location.hash='';await session()}
  else if(b.id==='recheck'){await session()}
  else if(d.vote&&uid){const i=S.ideas.find(x=>x.id===d.vote);if(!i)return;
