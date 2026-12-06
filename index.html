@@ -103,6 +103,9 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .msg{padding:10px 14px;border-radius:12px;background:#fff7e6;color:#7a5200;font-size:13px}
 pre{white-space:pre-wrap;background:var(--soft);padding:16px;border-radius:14px;font:13px/1.6 ui-monospace,Menlo,monospace;margin:0}
 .empty{color:var(--mut);font-size:13px;padding:6px 0}
+.rdvbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:linear-gradient(180deg,#f4f6fa,#a9b0bd);color:#111;box-shadow:inset 0 1px 0 #fff;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+.rdvhero{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.chk{width:16px;height:16px;border:2px solid rgba(255,255,255,.25);border-radius:5px;display:block}
 @media(max-width:1100px){.main{grid-template-columns:minmax(0,1fr)}.right{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}}
 @media(max-width:860px){body{padding:0}.body{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row;overflow-x:auto;scrollbar-width:none;padding:0}.side a{flex:none}.side .sep,.promo{display:none}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.topbar{margin:8px}.body{padding:4px 8px 12px}.donut{grid-template-columns:minmax(0,1fr);justify-items:center}.leg{width:100%}
@@ -153,7 +156,8 @@ const POLES=[
  {k:'communication',n:'Communication',c:'#22d3ee',d:'Réseaux sociaux, affiches, calendrier éditorial.'},
  {k:'vie-etudiante',n:'Vie étudiante',c:'#f0abfc',d:'Entraide campus, solidarité, ateliers, bien-être.'}];
 const P=Object.fromEntries(POLES.map(p=>[p.k,p]));
-const TABS=[['accueil','Accueil'],...POLES.map(p=>[p.k,p.n]),['tresorerie','Trésorerie'],['gestion','Gestion RH'],['recap','Récap du vendredi']];
+const TABS=[['accueil','Accueil'],...POLES.map(p=>[p.k,p.n]),['rdv','RDV président'],['tresorerie','Trésorerie'],['gestion','Gestion RH'],['recap','Récap du vendredi']];
+const RDV_URL='https://bde-inseec-rdv.netlify.app/';
 const S={events:[],tasks:[],posts:[],ideas:[],fin:[],rh:[]};
 const sb=supabase.createClient('https://rfcjyhexliuukceaeczm.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJmY2p5aGV4bGl1dWtjZWFlY3ptIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NjEyNTksImV4cCI6MjExMjEzNzI1OX0.FZCtOseB1B7IdMatuWAX7LpFJVEDPnX_Wu7B_S9veak');
 let uid=null,me=null,isAdmin=false,myPole=null,status='loading',profiles=[],authMode='login',authMsg='';
@@ -203,7 +207,7 @@ function upcomingCard(){const up=upcoming().slice(0,4);if(!up.length)return '<p 
  return `<div class="up"><div class="bigd"><b>${pd(f.date).getDate()}</b><span>${fmt(f.date,{month:'short'})}</span></div><ul class="tl">${up.map(e=>`<li style="--c:${P[e.pole]?.c||'#999'}"><b>${esc(e.title)}</b><span>${fmt(e.date,{weekday:'short',day:'numeric',month:'short'})}${e.time?' · '+esc(e.time):''}</span><span>${esc(e.place||'')}</span></li>`).join('')}</ul></div>`}
 const right=()=>`<div class="col right"><div class="card"><div class="ch"><h2>Activité récente</h2></div>${activity()}</div><div class="card"><div class="ch"><h2>${svg('cal')} À venir</h2><a href="#recap">Récap →</a></div>${upcomingCard()}</div></div>`;
 function home(){const up=upcoming(),wk=Date.now()-7*864e5,late=S.tasks.filter(t=>!t.done&&days(t.due)<0).length,done=S.tasks.filter(t=>t.done);
- return `<div class="main"><div class="col"><div class="card agenda-top"><div class="ch"><div><h2 style="font-size:20px">Prochains événements</h2><p class="sub">Ce qui arrive au BDE, avec l'avancement de chaque préparation.</p></div><span class="link">jauge = tâches cochées</span></div>${evCards(up.slice(0,4))}</div>
+ return `<div class="main"><div class="col"><div class="card rdvhero"><div><h2>Besoin de parler au président ?</h2><p class="sub">Réserve un appel de 30 min : choisis ton créneau, il est prévenu tout de suite.</p></div><a class="rdvbtn" href="${RDV_URL}" target="_blank" rel="noopener">${svg('cal',16)} Prendre RDV avec le président</a></div><div class="card agenda-top"><div class="ch"><div><h2 style="font-size:20px">Prochains événements</h2><p class="sub">Ce qui arrive au BDE, avec l'avancement de chaque préparation.</p></div><span class="link">jauge = tâches cochées</span></div>${evCards(up.slice(0,4))}</div>
  <div class="kpis">${kpi('#60a5fa','cal','Événements à venir',up.filter(e=>days(e.date)<=30).length,'sur les 30 prochains jours')}${kpi('#34d399','check','Tâches terminées',done.length,`↑ ${done.filter(t=>(t.doneAt||0)>=wk).length} cette semaine`)}${kpi('#fb7185','warn','Tâches en retard',late,late?'à rattraper en priorité':'tout est à jour')}${kpi('#a78bfa','bulb','Idées et questions',S.ideas.length,`↑ ${S.ideas.filter(i=>(i.createdAt||0)>=wk).length} cette semaine`)}</div>
  <div class="two"><div class="card"><div class="ch"><h2>Prochains posts de la com</h2><a href="#communication">Calendrier →</a></div>${postsHtml(nextPosts().slice(0,5))}</div><div class="card" id="box"><div class="ch"><h2>Boîte à idées et questions</h2></div>${ideasHtml()}</div></div></div>${right()}</div>`}
 function pole(k){const p=P[k],evs=S.events.filter(e=>e.pole===k).sort((a,b)=>a.date.localeCompare(b.date)),up=evs.filter(e=>days(e.date)>=0);
@@ -245,9 +249,29 @@ const ACCOUNTS=[['admin','Admin (bureau)'],['soiree','Pôle Soirée'],['evenemen
 function authView(){
  return `<div class="auth"><img src="logo.jpg" alt="Logo BDE Platinum" class="authlogo"></div><div class="card auth"><h2 style="font-size:22px">Connexion</h2><p class="sub">Choisis le compte de ton pôle et entre son mot de passe.</p>
  <form data-f="login" style="margin-top:14px"><select name="acc" required aria-label="Compte">${ACCOUNTS.map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select><input type="password" name="pwd" required placeholder="Mot de passe" autocomplete="current-password"><button>Se connecter</button></form>${authMsg?`<p class="ro">${esc(authMsg)}</p>`:''}</div>`}
+function rdvPage(){
+ const step=(n,t,s)=>`<li><span class="ic" style="background:rgba(255,255,255,.08);color:var(--ink)">${n}</span><div><b>${t}</b><span>${s}</span></div><span></span></li>`;
+ const disp=[['Dim. 6 déc.','8h – 23h'],['Lun. → ven., jusqu\'au 20 déc.','19h – 23h'],['Sam. 12 et dim. 13 déc.','9h – 23h']];
+ const log=[['Agenda créé','Page de réservation : nom, pôle, raison de l\'appel, puis choix d\'un créneau.'],['Design refait','Carte épurée : calendrier par jours, créneaux en boutons, confirmation sous forme de ticket.'],['Base de données','Tables bde_dispos et bde_rdv dans le projet Supabase « BDE Inseec », rangé dans l\'organisation marineongoing.'],['Dispos','Aujourd\'hui jusqu\'à 23h, semaine 19h–23h jusqu\'au 20 déc., week-end des 12–13 déc. 9h–23h.'],['Appels de 30 min','Créneaux à l\'heure pile et à la demie.'],['Mise en ligne','Netlify gratuit (300 crédits/mois) : bde-inseec-rdv.netlify.app.'],['Test validé','Une réservation test enregistrée de bout en bout, puis supprimée.'],['Notifications','Push sur l\'appli ntfy du président ; WhatsApp (CallMeBot) en attente de clé.']];
+ const todo=['Le président installe ntfy et s\'abonne au sujet envoyé en privé','Refaire une réservation test et vérifier la notification','Partager le lien dans le groupe WhatsApp et sur l\'Insta du BDE','WhatsApp : réessayer l\'activation CallMeBot (optionnel)','Mettre à jour les dispos après le 20 décembre','Supprimer l\'ancienne organisation Supabase vide et la fonction désactivée dans marineongoing'];
+ const admin=isAdmin?`<div class="two"><div class="card"><div class="ch"><h2>Reste à faire</h2></div><ul class="tasks">${todo.map(t=>`<li style="grid-template-columns:22px minmax(0,1fr)"><span class="chk"></span><span>${t}</span></li>`).join('')}</ul></div>
+ <div class="card"><div class="ch"><h2>Journal du projet</h2><span class="link">6 décembre 2026</span></div><ul class="tl">${log.map(([t,s])=>`<li style="--c:#c9d2ff"><b>${t}</b><span>${s}</span></li>`).join('')}</ul></div></div>
+ <div class="card"><div class="ch"><h2>Infos techniques</h2><span class="link">admin</span></div><table class="stack"><thead><tr><th>Élément</th><th>Détail</th></tr></thead><tbody>
+ <tr><td>Base de données</td><td>Projet Supabase « BDE Inseec » : tables bde_dispos (créneaux ouverts) et bde_rdv (réservations)</td></tr>
+ <tr><td>Réservation</td><td>Fonction bde-reserver : vérifie le créneau, l'enregistre, envoie les notifications</td></tr>
+ <tr><td>Confidentialité</td><td>Le public voit seulement quels créneaux sont pris, jamais les noms</td></tr>
+ <tr><td>Notifications</td><td>Appli ntfy (sujet secret transmis au président en privé, à ne pas publier) ; WhatsApp CallMeBot ou SMS Twilio activables plus tard</td></tr>
+ <tr><td>Hébergement</td><td>Netlify gratuit : 300 crédits/mois, éviter les remises en ligne inutiles</td></tr>
+ <tr><td>Voir les réservations</td><td>Supabase → BDE Inseec → Table Editor → bde_rdv</td></tr></tbody></table></div>`:'';
+ return `<div class="col"><div class="greet"><div class="hi">Bureau · créé par Marine</div><h1>RDV avec le président</h1><p class="sub">Réserve un appel de 30 min ; le président est prévenu à chaque réservation.</p></div>
+ <div class="card rdvhero"><div><h2>Page de réservation</h2><p class="sub" style="word-break:break-all">${RDV_URL}</p></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><a class="rdvbtn" href="${RDV_URL}" target="_blank" rel="noopener">${svg('cal',16)} Prendre RDV</a><button class="ghost" id="copyRdv">Copier le lien</button><span class="meta" id="copiedRdv"></span></div></div>
+ <div class="kpis">${kpi('#60a5fa','cal','Durée d\'un appel','30 min','à l\'heure pile ou à la demie')}${kpi('#34d399','check','Réservable','2 sem.','jours glissants')}${kpi('#a78bfa','mail','Notification','Instantanée','le président est prévenu')}${kpi('#fb7185','warn','Créneau pris','Grisé','impossible de réserver en double')}</div>
+ <div class="two"><div class="card"><div class="ch"><h2>Comment ça marche</h2></div><ul class="act">${step(1,'Présente-toi','Nom et prénom, pôle, raison de l\'appel ; détail et contact facultatifs.')}${step(2,'Choisis un créneau','Les jours défilent par 5, les créneaux déjà pris sont grisés.')}${step(3,'Confirme','Un ticket récapitule le jour et l\'heure.')}${step(4,'Le président est prévenu','Il reçoit date, heure, nom, pôle, raison, détail et contact.')}</ul></div>
+ <div class="card"><div class="ch"><h2>Disponibilités</h2><span class="link">au 6 déc.</span></div><table><tbody>${disp.map(([a,b])=>`<tr><td>${a}</td><td class="n">${b}</td></tr>`).join('')}</tbody></table></div></div>
+ ${admin}</div>`}
 function render(){const r=route();
  const it=(k,n,ico)=>`<a href="#${k}" class="${k===r?'on':''}">${ico}${n}</a>`;
- document.getElementById('nav').innerHTML=it('accueil','Accueil',svg('home',18))+'<div class="sep">Pôles</div>'+POLES.map(p=>it(p.k,p.n,`<span class="ic" style="background:color-mix(in srgb,${p.c} 18%,#fff);color:${p.c}">${p.n[0]}</span>`)).join('')+(isAdmin?'<div class="sep">Administration</div>'+it('tresorerie','Trésorerie',svg('eur',18))+it('gestion','Gestion RH',svg('team',18))+it('recap','Récap du vendredi',svg('mail',18)):'')+'<div class="promo">Une idée pour le BDE&nbsp;?<a href="#idees" aria-label="Proposer une idée">→</a></div>';
+ document.getElementById('nav').innerHTML=it('accueil','Accueil',svg('home',18))+'<div class="sep">Pôles</div>'+POLES.map(p=>it(p.k,p.n,`<span class="ic" style="background:color-mix(in srgb,${p.c} 18%,#fff);color:${p.c}">${p.n[0]}</span>`)).join('')+'<div class="sep">Bureau</div>'+it('rdv','RDV président',svg('cal',18))+(isAdmin?'<div class="sep">Administration</div>'+it('tresorerie','Trésorerie',svg('eur',18))+it('gestion','Gestion RH',svg('team',18))+it('recap','Récap du vendredi',svg('mail',18)):'')+'<div class="promo">Une idée pour le BDE&nbsp;?<a href="#idees" aria-label="Proposer une idée">→</a></div>';
  document.getElementById('tbd').innerHTML=svg('cal',14)+' '+today().toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
  document.getElementById('hello').innerHTML=me?`<span class="hi2">Bonjour,</span> <span class="chrome">${esc(meName)}</span>`:'<span class="chrome">BDE Platinum</span>';
  document.getElementById('usr').innerHTML=me?`<span>${isAdmin?'<span class="chip" style="--c:#1c1b22">Admin</span>':myPole?chip(myPole):''}</span><button class="ghost" id="logout">Se déconnecter</button>`:'';
@@ -255,7 +279,7 @@ function render(){const r=route();
  if(!me){document.getElementById('nav').innerHTML='';document.getElementById('app').innerHTML=authView();return}
  if(!isAdmin&&!me.valide){document.getElementById('nav').innerHTML='';document.getElementById('app').innerHTML=`<div class="card auth"><h2>Compte en attente de validation</h2><p class="sub">Bonjour ${esc(meName)}, ta demande d'accès${P[me.pole_demande]?' au pôle '+P[me.pole_demande].n:''} a bien été envoyée. Un administrateur du BDE doit la valider ; reviens un peu plus tard.</p><p><button class="ghost" id="recheck">Vérifier à nouveau</button></p></div>`;return}
  let banner=status==='error'?'Impossible de charger les données. Vérifie ta connexion puis recharge la page.':'';
- const body=r==='accueil'?home():r==='tresorerie'?treso():r==='gestion'?rh():r==='recap'?recap():pole(r);
+ const body=r==='accueil'?home():r==='tresorerie'?treso():r==='gestion'?rh():r==='recap'?recap():r==='rdv'?rdvPage():pole(r);
  document.getElementById('app').innerHTML=(banner?`<div class="msg" style="margin-bottom:12px">${banner}</div>`:'')+body;
  document.title=r==='accueil'?'BDE Platinum':'BDE Platinum · '+(TABS.find(t=>t[0]===r)?.[1]||'')}
 const ms=v=>v?new Date(v).getTime():0;
@@ -306,6 +330,7 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('button')
  else if(d.cot){const m=S.rh.find(x=>x.id===d.cot);if(m)save(sb.from('rh_membres').update({cotisation:!m.cotisation}).eq('id',m.id))}
  else if(d.val){const x=profiles.find(p=>p.id===d.val);if(x)save(sb.from('profiles').update({valide:!x.valide,pole:x.pole||x.pole_demande}).eq('id',x.id))}
  else if(d.adm){const x=profiles.find(p=>p.id===d.adm);if(x)save(sb.from('profiles').update({is_admin:!x.is_admin}).eq('id',x.id))}
+ else if(b.id==='copyRdv'){navigator.clipboard.writeText(RDV_URL).then(()=>document.getElementById('copiedRdv').textContent='Copié !').catch(()=>document.getElementById('copiedRdv').textContent='Sélectionne le lien pour le copier.')}
  else if(b.id==='copy'){navigator.clipboard.writeText(recapText()).then(()=>document.getElementById('copied').textContent='Copié !').catch(()=>document.getElementById('copied').textContent='Sélectionne le texte pour le copier.')}});
 const go=()=>{render();if(location.hash==='#idees')document.getElementById('box')?.scrollIntoView({block:'start'});else scrollTo(0,0)};window.addEventListener('hashchange',go);
 setInterval(()=>{if(me&&document.visibilityState==='visible')load()},60000);
