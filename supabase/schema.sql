@@ -122,3 +122,23 @@ create policy "rh admin" on public.rh_membres for all to authenticated using (pu
 
 -- Pas d'accès anonyme
 revoke all on all tables in schema public from anon;
+
+-- Avis 👍/👎 sur les idées : un avis par appareil (les comptes sont partagés)
+create table public.idea_avis (
+  idea_id uuid not null references public.ideas(id) on delete cascade,
+  device text not null check (char_length(device) between 8 and 64),
+  avis smallint not null check (avis in (-1, 1)),
+  user_id uuid references public.profiles(id) on delete set null default auth.uid(),
+  created_at timestamptz not null default now(),
+  primary key (idea_id, device)
+);
+alter table public.idea_avis enable row level security;
+revoke all on public.idea_avis from anon;
+grant select, insert, update, delete on public.idea_avis to authenticated;
+create policy "avis lus" on public.idea_avis for select to authenticated using (public.is_member());
+create policy "avis ajout" on public.idea_avis for insert to authenticated with check (public.is_member());
+create policy "avis modif" on public.idea_avis for update to authenticated using (public.is_member()) with check (public.is_member());
+create policy "avis suppr" on public.idea_avis for delete to authenticated using (public.is_member());
+
+-- RDV président (tables bde_dispos / bde_rdv créées par l'app RDV) : lecture des RDV pour l'admin
+create policy "rdv lisibles par admin" on public.bde_rdv for select to authenticated using (public.is_admin());
