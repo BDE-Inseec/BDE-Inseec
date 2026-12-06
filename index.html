@@ -245,18 +245,17 @@ const ACCOUNTS=[['admin','Admin (bureau)'],['soiree','Pôle Soirée'],['evenemen
 function authView(){
  return `<div class="auth"><img src="logo.jpg" alt="Logo BDE Platinum" class="authlogo"></div><div class="card auth"><h2 style="font-size:22px">Connexion</h2><p class="sub">Choisis le compte de ton pôle et entre son mot de passe.</p>
  <form data-f="login" style="margin-top:14px"><select name="acc" required aria-label="Compte">${ACCOUNTS.map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select><input type="password" name="pwd" required placeholder="Mot de passe" autocomplete="current-password"><button>Se connecter</button></form>${authMsg?`<p class="ro">${esc(authMsg)}</p>`:''}</div>`}
-function pwdView(){return `<div class="col"><div class="greet"><h1>Changer le mot de passe</h1><p class="sub">Nouveau mot de passe pour le compte « ${esc(me?.nom||'')} ». Pense à le transmettre aux membres qui partagent ce compte.</p></div><div class="card" style="max-width:460px"><form data-f="pwd"><input type="password" name="p1" required minlength="10" placeholder="Nouveau mot de passe (10 caractères min.)" autocomplete="new-password"><input type="password" name="p2" required minlength="10" placeholder="Confirme le mot de passe" autocomplete="new-password"><button>Enregistrer</button></form>${authMsg?`<p class="ro">${esc(authMsg)}</p>`:''}</div></div>`}
 function render(){const r=route();
  const it=(k,n,ico)=>`<a href="#${k}" class="${k===r?'on':''}">${ico}${n}</a>`;
  document.getElementById('nav').innerHTML=it('accueil','Accueil',svg('home',18))+'<div class="sep">Pôles</div>'+POLES.map(p=>it(p.k,p.n,`<span class="ic" style="background:color-mix(in srgb,${p.c} 18%,#fff);color:${p.c}">${p.n[0]}</span>`)).join('')+(isAdmin?'<div class="sep">Administration</div>'+it('tresorerie','Trésorerie',svg('eur',18))+it('gestion','Gestion RH',svg('team',18))+it('recap','Récap du vendredi',svg('mail',18)):'')+'<div class="promo">Une idée pour le BDE&nbsp;?<a href="#idees" aria-label="Proposer une idée">→</a></div>';
  document.getElementById('tbd').innerHTML=svg('cal',14)+' '+today().toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
  document.getElementById('hello').innerHTML=me?`<span class="hi2">Bonjour,</span> <span class="chrome">${esc(meName)}</span>`:'<span class="chrome">BDE Platinum</span>';
- document.getElementById('usr').innerHTML=me?`<span>${isAdmin?'<span class="chip" style="--c:#1c1b22">Admin</span>':myPole?chip(myPole):''}</span><a href="#motdepasse" class="link">Mot de passe</a><button class="ghost" id="logout">Se déconnecter</button>`:'';
+ document.getElementById('usr').innerHTML=me?`<span>${isAdmin?'<span class="chip" style="--c:#1c1b22">Admin</span>':myPole?chip(myPole):''}</span><button class="ghost" id="logout">Se déconnecter</button>`:'';
  document.querySelector('.body').classList.toggle('solo',!me||(!isAdmin&&!me.valide));
  if(!me){document.getElementById('nav').innerHTML='';document.getElementById('app').innerHTML=authView();return}
  if(!isAdmin&&!me.valide){document.getElementById('nav').innerHTML='';document.getElementById('app').innerHTML=`<div class="card auth"><h2>Compte en attente de validation</h2><p class="sub">Bonjour ${esc(meName)}, ta demande d'accès${P[me.pole_demande]?' au pôle '+P[me.pole_demande].n:''} a bien été envoyée. Un administrateur du BDE doit la valider ; reviens un peu plus tard.</p><p><button class="ghost" id="recheck">Vérifier à nouveau</button></p></div>`;return}
  let banner=status==='error'?'Impossible de charger les données. Vérifie ta connexion puis recharge la page.':'';
- const body=location.hash==='#motdepasse'?pwdView():r==='accueil'?home():r==='tresorerie'?treso():r==='gestion'?rh():r==='recap'?recap():pole(r);
+ const body=r==='accueil'?home():r==='tresorerie'?treso():r==='gestion'?rh():r==='recap'?recap():pole(r);
  document.getElementById('app').innerHTML=(banner?`<div class="msg" style="margin-bottom:12px">${banner}</div>`:'')+body;
  document.title=r==='accueil'?'BDE Platinum':'BDE Platinum · '+(TABS.find(t=>t[0]===r)?.[1]||'')}
 const ms=v=>v?new Date(v).getTime():0;
@@ -285,7 +284,6 @@ document.addEventListener('submit',async ev=>{const f=ev.target.closest('form[da
  const v=Object.fromEntries(new FormData(f));const t=f.dataset.f;const btn=f.querySelector('button');if(btn)btn.disabled=true;
  try{
  if(t==='login'){const {error}=await sb.auth.signInWithPassword({email:v.acc+'@bde-platinium.local',password:v.pwd});authMsg=error?'Mot de passe incorrect.':'';if(error)render();else{location.hash='';await session()}return}
- if(t==='pwd'){if(v.p1!==v.p2){authMsg='Les deux mots de passe ne correspondent pas.';render();return}const {error}=await sb.auth.updateUser({password:v.p1});authMsg=error?'Impossible de changer le mot de passe : '+error.message:'Mot de passe changé.';render();return}
  let tb,row;
  if(t==='idea'){tb='ideas';row={text:v.text.trim(),kind:v.kind,pole:v.pole}}
  else if(t==='task'){const e=S.events.find(x=>x.id===v.eventId);tb='tasks';row={title:v.title.trim(),event_id:v.eventId||null,pole:e?.pole||f.dataset.pole,due:v.due,owner:v.owner.trim()}}
