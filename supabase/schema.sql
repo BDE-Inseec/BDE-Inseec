@@ -111,7 +111,7 @@ create policy "posts suppr" on public.posts for delete to authenticated using (p
 -- Boîte à idées : ouverte à tous les membres validés
 create policy "idees lues" on public.ideas for select to authenticated using (public.is_member());
 create policy "idees ajout" on public.ideas for insert to authenticated with check (public.is_member() and author = auth.uid());
-create policy "idees suppr" on public.ideas for delete to authenticated using (public.is_admin() or author = auth.uid());
+create policy "idees suppr" on public.ideas for delete to authenticated using (public.is_admin());
 create policy "votes lus" on public.idea_votes for select to authenticated using (public.is_member());
 create policy "votes ajout" on public.idea_votes for insert to authenticated with check (public.is_member() and user_id = auth.uid());
 create policy "votes suppr" on public.idea_votes for delete to authenticated using (user_id = auth.uid());
