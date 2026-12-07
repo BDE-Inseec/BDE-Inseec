@@ -142,3 +142,30 @@ create policy "avis suppr" on public.idea_avis for delete to authenticated using
 
 -- RDV président (tables bde_dispos / bde_rdv créées par l'app RDV) : lecture des RDV pour l'admin
 create policy "rdv lisibles par admin" on public.bde_rdv for select to authenticated using (public.is_admin());
+
+-- Sécurité (7/12) : limites de longueur et valeurs autorisées
+alter table public.events add constraint events_title_len check (char_length(title) between 1 and 120),
+  add constraint events_place_len check (place is null or char_length(place) <= 120),
+  add constraint events_time_fmt check (time is null or time = '' or time ~ '^[0-2][0-9]:[0-5][0-9]$'),
+  add constraint events_pole_ok check (pole in ('soiree','evenementiel','partenariat','communication','vie-etudiante'));
+alter table public.tasks add constraint tasks_title_len check (char_length(title) between 1 and 120),
+  add constraint tasks_owner_len check (owner is null or char_length(owner) <= 60),
+  add constraint tasks_pole_ok check (pole in ('soiree','evenementiel','partenariat','communication','vie-etudiante'));
+alter table public.posts add constraint posts_subject_len check (char_length(subject) between 1 and 140),
+  add constraint posts_network_len check (network is null or char_length(network) <= 40),
+  add constraint posts_status_ok check (status is null or status in ('afaire','pret','publie')),
+  add constraint posts_time_fmt check (time is null or time = '' or time ~ '^[0-2][0-9]:[0-5][0-9]$');
+alter table public.ideas add constraint ideas_kind_ok check (kind is null or kind in ('idee','question')),
+  add constraint ideas_pole_ok check (pole is null or pole in ('soiree','evenementiel','partenariat','communication','vie-etudiante')),
+  add constraint ideas_text_min check (char_length(text) >= 1);
+alter table public.fin_lignes add constraint fin_label_len check (char_length(label) between 1 and 120),
+  add constraint fin_amount_ok check (amount >= 0 and amount < 1000000),
+  add constraint fin_pole_ok check (pole is null or pole in ('soiree','evenementiel','partenariat','communication','vie-etudiante'));
+alter table public.profiles add constraint profiles_nom_len check (char_length(nom) <= 80);
+
+-- RDV : réservation seulement depuis un compte de la plateforme (vérifié dans la fonction bde-reserver), plus rien d'ouvert au public
+alter table public.bde_rdv add column if not exists booked_by uuid references auth.users(id) on delete set null;
+create index if not exists bde_rdv_booked_by_created on public.bde_rdv (booked_by, created_at);
+revoke execute on function public.bde_creneaux_pris(timestamptz, timestamptz) from anon, public;
+revoke select on public.bde_dispos from anon;
+alter policy "dispos lisibles par tous" on public.bde_dispos to authenticated using (public.is_member());
